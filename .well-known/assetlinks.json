@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.llelouch.mtg_collection",
+      "sha256_cert_fingerprints": [
+        "28:0E:08:75:39:53:3B:A3:29:16:75:E6:B0:94:98:C3:20:EF:CD:5D:5D:51:C9:E2:1F:E3:A8:F4:08:3B:4B:C1",
+        "65:31:08:21:C8:26:FF:9E:9D:34:84:5D:7A:63:4D:A1:9A:6A:A0:92:57:E5:14:B2:0A:6F:6C:6E:F6:B3:5D:99",
+        "0E:6E:4D:2E:56:4F:43:44:03:9A:08:5A:B3:DF:86:11:B6:77:E3:FF:82:F7:74:30:79:35:E6:93:FC:1F:44:13"
+      ]
+    }
+  }
+]

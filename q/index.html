@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MTG Collection</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
+         max-width: 32rem; margin: 0 auto; padding: 3rem 1.25rem; text-align: center; }
+  h1 { font-size: 1.6rem; }
+  .button { display: inline-block; margin: .5rem; padding: .75rem 1.5rem; border-radius: 2rem;
+            background: #5b3e96; color: #fff; text-decoration: none; }
+  small { opacity: .75; }
+</style>
+</head>
+<body>
+<h1>MTG Collection</h1>
+<p id="text">Ce QR code s'ouvre dans l'application MTG Collection.</p>
+<p><a class="button" id="open" href="https://play.google.com/store/apps/details?id=com.llelouch.mtg_collection">Ouvrir dans l'application</a></p>
+<p><a id="install" href="https://play.google.com/store/apps/details?id=com.llelouch.mtg_collection">Installer l'application</a></p>
+<p id="hint">Après l'installation, scanne à nouveau le QR code.</p>
+<p><small id="privacy">Le contenu du QR code reste sur ce téléphone : il n'est pas envoyé à ce site.</small></p>
+<p><small><a href="/mtg-collection-card-db/privacy.html">Confidentialité / Privacy</a></small></p>
+<p><small>MTG Collection is unofficial Fan Content permitted under the Fan Content Policy. Not
+approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast.
+©Wizards of the Coast LLC.</small></p>
+<script>
+  const fragment = location.hash.slice(1);
+  const kind = /^D\d/.test(fragment) ? 'deck' : /^G\d/.test(fragment) ? 'game' : 'other';
+  const french = navigator.language.toLowerCase().startsWith('fr');
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+  if (french) {
+    set('text', {deck: 'Ce QR code contient un deck', game: 'Ce QR code contient une partie',
+      other: 'Ce QR code s\'ouvre'}[kind] + (kind === 'other' ? ' dans' : ', à ouvrir dans') +
+      ' l\'application MTG Collection.');
+  } else {
+    document.documentElement.lang = 'en';
+    set('text', {deck: 'This QR code contains a deck. Open it', game: 'This QR code contains a game. Open it',
+      other: 'This QR code opens'}[kind] + ' in the MTG Collection app.');
+    set('open', 'Open in the app');
+    set('install', 'Install the app');
+    set('hint', 'After installing, scan the QR code again.');
+    set('privacy', 'The content of the QR code stays on this phone: it is not sent to this website.');
+  }
+  // Repli si Android a ouvert le navigateur au lieu de l'application.
+  const open = document.getElementById('open');
+  if (/Android/.test(navigator.userAgent) && /^[A-Z]+\d+-[0-9A-Z$*\-\/:]+$/.test(fragment)) {
+    open.href = 'intent://' + location.host + '/q/#' + fragment +
+      '#Intent;scheme=https;package=com.llelouch.mtg_collection;end';
+  } else {
+    open.parentElement.hidden = true;
+  }
+</script>
+</body>
+</html>
